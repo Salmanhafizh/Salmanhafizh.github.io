@@ -16,7 +16,7 @@ Sebagai mahasiswa Rekayasa Perangkat Lunak Aplikasi (RPLA) Telkom University yan
 - **Pengalaman Interaktif (UX)**: Mengimplementasikan sistem navigasi *full-screen scroll snap* (`scroll-snap-type: y mandatory`), memastikan setiap bagian utama (Hero, Tentang, Keahlian, Kontak) tampil penuh dan fokus pada satu layar.
 - **Dual Theme Support (Light / Dark Mode)**: Menyediakan tombol toggle tema dengan vektor SVG modern yang secara dinamis menyimpan preferensi pengguna via `localStorage` dan mendeteksi preferensi sistem (`prefers-color-scheme`).
 - **Showcase Keahlian Dinamis**: Membangun *infinite marquee slider* CSS murni dengan efek *mask-gradient fade* yang otomatis berhenti (*pause*) saat kursor diarahkan (*hover*).
-- **Aksesibilitas & Standar Web**: Menggunakan markup semantik HTML5, meta tag Open Graph untuk preview media sosial, serta format tautan langsung ke Email, WhatsApp, GitHub, dan Instagram.
+- **Aksesibilitas & Standar Web**: Menggunakan markup semantik HTML5, meta tag Open Graph untuk preview media sosial, serta format tautan langsung ke Email, WhatsApp, GitHub, LinkedIn, dan Instagram.
 
 ### 3. Hasil
 Situs web statis berkinerja tinggi, ringan, dan cepat dimuat tanpa ketergantungan library/framework eksternal (*zero-dependency*), yang siap digunakan sebagai referensi CV dan aplikasi beasiswa/karier.
@@ -81,6 +81,6 @@ Salmanhafizh.github.io/
 - **Sertifikasi**: BNSP Associate Data Scientist
 - **Email**: [hfzslmnhaq2@gmail.com](mailto:hfzslmnhaq2@gmail.com)
 - **WhatsApp**: [+62 895-6102-67474](https://wa.me/62895610267474)
-- **LinkedIn**: *(Tambahkan tautan profil LinkedIn kamu di sini)*
+- **LinkedIn**: [Salman Hafizh](https://www.linkedin.com/in/salmanhafizh01)
 - **Instagram**: [@salmn.hfizh](https://instagram.com/salmn.hfizh)
 - **GitHub**: [@salmanhafizh](https://github.com/salmanhafizh)

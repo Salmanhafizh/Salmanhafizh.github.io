@@ -1,10 +1,10 @@
-/* app.js — autentikasi demo untuk login-telkom.
+/* app.js — demo authentication for login-telkom.
  *
- * 100% native (tanpa framework/backend). Akun & sesi disimpan di Web Storage
- * browser, jadi login beneran berfungsi: daftar, masuk, sesi bertahan, keluar.
+ * 100% native (no external frameworks or backend). User accounts & session
+ * are preserved in browser Web Storage (sign in, register, persistent session, sign out).
  *
- * CATATAN: ini demo edukasi, bukan sistem keamanan sungguhan.
- * Helper yang dipakai halaman dashboard diekspos lewat window.TelkomLab.
+ * NOTE: Educational demo purposes only, not production cryptography.
+ * Shared helpers are exposed via window.TelkomLab.
  */
 (function () {
   "use strict";
@@ -12,7 +12,7 @@
   var USERS_KEY = "telkomlab.users";
   var SESSION_KEY = "telkomlab.session";
 
-  /* ---------- Utilitas penyimpanan ---------- */
+  /* ---------- Storage Utilities ---------- */
 
   function readJSON(storage, key, fallback) {
     try {
@@ -32,7 +32,7 @@
     }
   }
 
-  /* ---------- Hash password (demo, bukan kriptografi aman) ---------- */
+  /* ---------- Password Hashing (Demo only, non-cryptographic) ---------- */
 
   function hash(str) {
     var h1 = 0xdeadbeef ^ str.length;
@@ -51,7 +51,7 @@
     return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
   }
 
-  /* ---------- Data user ---------- */
+  /* ---------- User Data Management ---------- */
 
   function getUsers() {
     var users = readJSON(localStorage, USERS_KEY, null);
@@ -85,7 +85,7 @@
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value).trim());
   }
 
-  /* ---------- Sesi ---------- */
+  /* ---------- Session Management ---------- */
 
   function saveSession(session, remember) {
     if (remember) {
@@ -115,7 +115,7 @@
     } catch (e) {}
   }
 
-  /* ---------- Helper UI ---------- */
+  /* ---------- UI Helpers ---------- */
 
   function setMsg(el, text, type) {
     if (!el) return;
@@ -136,17 +136,17 @@
         if (!input) return;
         var show = input.type === "password";
         input.type = show ? "text" : "password";
-        btn.textContent = show ? "Sembunyi" : "Lihat";
+        btn.textContent = show ? "Hide" : "Show";
         btn.setAttribute(
           "aria-label",
-          show ? "Sembunyikan password" : "Tampilkan password"
+          show ? "Hide password" : "Show password"
         );
       });
     });
   }
 
   function formatDate(ts) {
-    return new Date(ts).toLocaleString("id-ID", {
+    return new Date(ts).toLocaleString("en-US", {
       day: "2-digit",
       month: "short",
       year: "numeric",
@@ -155,7 +155,7 @@
     });
   }
 
-  /* ---------- API bersama untuk dashboard ---------- */
+  /* ---------- Shared API for Dashboard ---------- */
 
   window.TelkomLab = {
     USERS_KEY: USERS_KEY,
@@ -179,10 +179,10 @@
     },
   };
 
-  /* ---------- Halaman login ---------- */
+  /* ---------- Login Page Logic ---------- */
 
   function initLogin() {
-    getUsers(); // pastikan akun demo sudah ter-seed
+    getUsers(); // seed demo account if needed
 
     var loginForm = document.getElementById("login-form");
     var registerForm = document.getElementById("register-form");
@@ -195,7 +195,7 @@
 
     bindPasswordToggles(document);
 
-    /* Beralih antara form masuk & daftar */
+    /* Toggle between sign in and register forms */
     var showingRegister = false;
     switchLink.addEventListener("click", function (e) {
       e.preventDefault();
@@ -205,22 +205,22 @@
       registerForm.hidden = !showingRegister;
 
       if (showingRegister) {
-        title.textContent = "Buat akun baru";
-        subtitle.textContent = "Daftar dulu, gratis dan langsung bisa masuk.";
-        switchText.textContent = "Sudah punya akun?";
-        switchLink.textContent = "Masuk";
+        title.textContent = "Create an account";
+        subtitle.textContent = "Register now — quick and completely free.";
+        switchText.textContent = "Already have an account?";
+        switchLink.textContent = "Sign In";
       } else {
-        title.textContent = "Masuk ke akunmu";
-        subtitle.textContent = "Gunakan email dan password untuk melanjutkan.";
-        switchText.textContent = "Belum punya akun?";
-        switchLink.textContent = "Daftar";
+        title.textContent = "Sign in to your account";
+        subtitle.textContent = "Use your email and password to proceed.";
+        switchText.textContent = "Don't have an account?";
+        switchLink.textContent = "Sign Up";
       }
 
       setMsg(loginMsg, "", "error");
       setMsg(registerMsg, "", "error");
     });
 
-    /* ---- Submit: masuk ---- */
+    /* ---- Submit: Sign In ---- */
     loginForm.addEventListener("submit", function (e) {
       e.preventDefault();
       setMsg(loginMsg, "", "error");
@@ -230,21 +230,21 @@
       var remember = document.getElementById("remember").checked;
 
       if (!email || !password) {
-        setMsg(loginMsg, "Email dan password wajib diisi.", "error");
+        setMsg(loginMsg, "Email and password are required.", "error");
         return;
       }
       if (!isValidEmail(email)) {
-        setMsg(loginMsg, "Format email tidak valid.", "error");
+        setMsg(loginMsg, "Invalid email address format.", "error");
         return;
       }
 
       var user = findUser(getUsers(), email);
       if (!user || user.pass !== hash(password)) {
-        setMsg(loginMsg, "Email atau password salah.", "error");
+        setMsg(loginMsg, "Incorrect email or password.", "error");
         return;
       }
 
-      setMsg(loginMsg, "Berhasil masuk. Mengalihkan...", "success");
+      setMsg(loginMsg, "Signed in successfully. Redirecting...", "success");
       saveSession(
         { name: user.name, email: user.email, at: Date.now() },
         remember
@@ -255,7 +255,7 @@
       }, 650);
     });
 
-    /* ---- Submit: daftar ---- */
+    /* ---- Submit: Register ---- */
     registerForm.addEventListener("submit", function (e) {
       e.preventDefault();
       setMsg(registerMsg, "", "error");
@@ -266,25 +266,25 @@
       var confirm = document.getElementById("reg-confirm").value;
 
       if (name.length < 2) {
-        setMsg(registerMsg, "Nama minimal 2 karakter.", "error");
+        setMsg(registerMsg, "Name must be at least 2 characters.", "error");
         return;
       }
       if (!isValidEmail(email)) {
-        setMsg(registerMsg, "Format email tidak valid.", "error");
+        setMsg(registerMsg, "Invalid email address format.", "error");
         return;
       }
       if (password.length < 8) {
-        setMsg(registerMsg, "Password minimal 8 karakter.", "error");
+        setMsg(registerMsg, "Password must be at least 8 characters.", "error");
         return;
       }
       if (password !== confirm) {
-        setMsg(registerMsg, "Konfirmasi password tidak cocok.", "error");
+        setMsg(registerMsg, "Password confirmation does not match.", "error");
         return;
       }
 
       var users = getUsers();
       if (findUser(users, email)) {
-        setMsg(registerMsg, "Email ini sudah terdaftar. Coba masuk.", "error");
+        setMsg(registerMsg, "This email is already registered. Please sign in.", "error");
         return;
       }
 
@@ -296,7 +296,7 @@
       });
       saveUsers(users);
 
-      setMsg(registerMsg, "Akun dibuat. Mengalihkan ke dashboard...", "success");
+      setMsg(registerMsg, "Account created! Redirecting to dashboard...", "success");
       saveSession(
         { name: name, email: email.toLowerCase(), at: Date.now() },
         false
@@ -307,7 +307,7 @@
       }, 700);
     });
 
-    /* ---- Lupa password ---- */
+    /* ---- Forgot Password ---- */
     document.getElementById("forgot").addEventListener("click", function (e) {
       e.preventDefault();
       setMsg(loginMsg, "", "error");
@@ -316,7 +316,7 @@
       if (!isValidEmail(email)) {
         setMsg(
           loginMsg,
-          'Isi email akunmu dulu, lalu klik "Lupa password".',
+          'Please enter your email first, then click "Forgot password?".',
           "error"
         );
         return;
@@ -325,22 +325,22 @@
       var users = getUsers();
       var user = findUser(users, email);
       if (!user) {
-        setMsg(loginMsg, "Email tersebut belum terdaftar.", "error");
+        setMsg(loginMsg, "No account found with that email address.", "error");
         return;
       }
 
       var next = window.prompt(
-        "Masukkan password baru untuk " + user.email + " (minimal 8 karakter):"
+        "Enter a new password for " + user.email + " (minimum 8 characters):"
       );
       if (next === null) return;
       if (next.length < 8) {
-        setMsg(loginMsg, "Password baru minimal 8 karakter.", "error");
+        setMsg(loginMsg, "New password must be at least 8 characters.", "error");
         return;
       }
 
       user.pass = hash(next);
       saveUsers(users);
-      setMsg(loginMsg, "Password diperbarui. Silakan masuk.", "success");
+      setMsg(loginMsg, "Password updated successfully. Please sign in.", "success");
     });
   }
 

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Masuk — Telkom DigiUp (Lab Demo)</title>
+    <title>Sign In — Telkom DigiUp (Lab Demo)</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,10 +16,10 @@
   </head>
   <body data-page="login">
     <div class="auth-layout">
-      <!-- ===== Panel kiri: brand ===== -->
+      <!-- ===== Left Panel: Brand & Info ===== -->
       <aside class="auth-side">
         <div class="auth-side__inner">
-          <a class="auth-side__brand" href="../index.html" title="Kembali ke portofolio">
+          <a class="auth-side__brand" href="../index.html" title="Back to Portfolio">
             <img
               src="https://telkom-digiup.id/assets/landing/logos/logo-color.svg"
               alt="telkom-digiup"
@@ -28,40 +28,40 @@
           </a>
 
           <div class="auth-side__copy">
-            <span class="auth-side__eyebrow">Lab Demo · Autentikasi</span>
+            <span class="auth-side__eyebrow">Lab Demo · Authentication</span>
             <h1 class="auth-side__title">
-              Kelola akun &amp; tugas dalam satu tempat.
+              Manage accounts &amp; tasks all in one place.
             </h1>
             <p class="auth-side__desc">
-              Demo lengkap masuk, daftar, sesi bertahan, dashboard tugas, dan
-              pengaturan akun. Dibuat murni dengan HTML, CSS, dan JavaScript
-              tanpa backend — semua data tersimpan di browser kamu.
+              Full authentication demo — sign in, registration, persistent session,
+              task dashboard, and account settings. Built purely with native HTML,
+              CSS, and JavaScript with zero backend — all data stays in your browser.
             </p>
           </div>
 
           <ul class="auth-side__features">
             <li>
               <span class="dot"></span>
-              Sesi bertahan (ingat saya / sesi tab)
+              Persistent sessions (remember me / tab session)
             </li>
             <li>
               <span class="dot"></span>
-              Dashboard tugas &amp; aktivitas real-time
+              Real-time task tracker &amp; activity log
             </li>
             <li>
               <span class="dot"></span>
-              Pengaturan profil &amp; password
+              Profile customization &amp; password update
             </li>
           </ul>
 
           <p class="auth-side__foot">
-            <a href="../index.html">&larr; Kembali ke portofolio</a>
+            <a href="../index.html">&larr; Back to Portfolio</a>
           </p>
         </div>
         <div class="auth-side__glow" aria-hidden="true"></div>
       </aside>
 
-      <!-- ===== Panel kanan: form ===== -->
+      <!-- ===== Right Panel: Form ===== -->
       <main class="auth-main">
         <section class="auth-card">
           <div class="auth-card__body">
@@ -73,20 +73,20 @@
               />
             </div>
 
-            <h1 class="auth-title" data-title>Masuk ke akunmu</h1>
+            <h1 class="auth-title" data-title>Sign in to your account</h1>
             <p class="auth-sub" data-subtitle>
-              Gunakan email dan password untuk melanjutkan.
+              Use your email and password to proceed.
             </p>
 
-            <!-- ===== Form Masuk ===== -->
+            <!-- ===== Sign In Form ===== -->
             <form id="login-form" class="auth-form" novalidate>
               <div class="field">
-                <label for="login-email">E-Mail</label>
+                <label for="login-email">Email Address</label>
                 <input
                   id="login-email"
                   name="email"
                   type="email"
-                  placeholder="nama@email.com"
+                  placeholder="name@email.com"
                   autocomplete="email"
                   required
                 />
@@ -107,9 +107,9 @@
                     type="button"
                     class="pass-toggle"
                     data-toggle="login-password"
-                    aria-label="Tampilkan password"
+                    aria-label="Show password"
                   >
-                    Lihat
+                    Show
                   </button>
                 </div>
               </div>
@@ -117,37 +117,37 @@
               <div class="field-row">
                 <label class="check">
                   <input type="checkbox" id="remember" />
-                  Ingat saya
+                  Remember me
                 </label>
-                <a href="#" id="forgot">Lupa password?</a>
+                <a href="#" id="forgot">Forgot password?</a>
               </div>
 
               <p class="form-msg" id="login-msg" role="alert" aria-live="polite"></p>
 
-              <button class="btn btn-primary" type="submit">Masuk</button>
+              <button class="btn btn-primary" type="submit">Sign In</button>
             </form>
 
-            <!-- ===== Form Daftar ===== -->
+            <!-- ===== Register Form ===== -->
             <form id="register-form" class="auth-form" novalidate hidden>
               <div class="field">
-                <label for="reg-name">Nama Lengkap</label>
+                <label for="reg-name">Full Name</label>
                 <input
                   id="reg-name"
                   name="name"
                   type="text"
-                  placeholder="Nama kamu"
+                  placeholder="Your full name"
                   autocomplete="name"
                   required
                 />
               </div>
 
               <div class="field">
-                <label for="reg-email">E-Mail</label>
+                <label for="reg-email">Email Address</label>
                 <input
                   id="reg-email"
                   name="email"
                   type="email"
-                  placeholder="nama@email.com"
+                  placeholder="name@email.com"
                   autocomplete="email"
                   required
                 />
@@ -160,7 +160,7 @@
                     id="reg-password"
                     name="password"
                     type="password"
-                    placeholder="Minimal 8 karakter"
+                    placeholder="Minimum 8 characters"
                     autocomplete="new-password"
                     required
                   />
@@ -168,21 +168,21 @@
                     type="button"
                     class="pass-toggle"
                     data-toggle="reg-password"
-                    aria-label="Tampilkan password"
+                    aria-label="Show password"
                   >
-                    Lihat
+                    Show
                   </button>
                 </div>
               </div>
 
               <div class="field">
-                <label for="reg-confirm">Konfirmasi Password</label>
+                <label for="reg-confirm">Confirm Password</label>
                 <div class="pass-wrap">
                   <input
                     id="reg-confirm"
                     name="confirm"
                     type="password"
-                    placeholder="Ulangi password"
+                    placeholder="Repeat password"
                     autocomplete="new-password"
                     required
                   />
@@ -190,9 +190,9 @@
                     type="button"
                     class="pass-toggle"
                     data-toggle="reg-confirm"
-                    aria-label="Tampilkan password"
+                    aria-label="Show password"
                   >
-                    Lihat
+                    Show
                   </button>
                 </div>
               </div>
@@ -204,16 +204,16 @@
                 aria-live="polite"
               ></p>
 
-              <button class="btn btn-primary" type="submit">Daftar</button>
+              <button class="btn btn-primary" type="submit">Register</button>
             </form>
 
             <p class="auth-alt">
-              <span data-switch-text>Belum punya akun?</span>
-              <a href="#" data-switch>Daftar</a>
+              <span data-switch-text>Don't have an account?</span>
+              <a href="#" data-switch>Sign Up</a>
             </p>
 
             <p class="demo-hint">
-              Akun demo: <strong>demo@telkom-digiup.id</strong> /
+              Demo account: <strong>demo@telkom-digiup.id</strong> /
               <strong>demo1234</strong>
             </p>
 

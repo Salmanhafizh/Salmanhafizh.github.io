@@ -1,7 +1,7 @@
-/* dashboard.js — logika halaman dashboard (login-telkom).
+/* dashboard.js — dashboard logic for login-telkom.
  *
- * Bergantung pada window.TelkomLab yang disediakan app.js.
- * Data tugas & aktivitas disimpan per-user di localStorage.
+ * Relies on window.TelkomLab provided by app.js.
+ * Tasks & activity log are stored per-user in localStorage.
  */
 (function () {
   "use strict";
@@ -9,7 +9,7 @@
   var T = window.TelkomLab;
   var session = T && T.getSession();
 
-  // Belum login -> balik ke halaman masuk.
+  // Not signed in -> redirect to login page.
   if (!session) {
     window.location.replace("index.html");
     return;
@@ -19,9 +19,9 @@
   var ACTIVITY_KEY = "telkomlab.activity." + session.email;
 
   var VIEW_META = {
-    overview: { title: "Ringkasan", sub: "Ringkasan aktivitas akunmu." },
-    tasks: { title: "Tugas", sub: "Kelola daftar tugas pribadimu." },
-    settings: { title: "Pengaturan", sub: "Kelola profil dan keamanan akun." },
+    overview: { title: "Overview", sub: "Overview of your account activity." },
+    tasks: { title: "Tasks", sub: "Manage your personal task list." },
+    settings: { title: "Settings", sub: "Manage your profile and account security." },
   };
 
   var state = {
@@ -55,10 +55,10 @@
 
   function relativeTime(ts) {
     var diff = Math.floor((Date.now() - ts) / 1000);
-    if (diff < 60) return "baru saja";
-    if (diff < 3600) return Math.floor(diff / 60) + " menit lalu";
-    if (diff < 86400) return Math.floor(diff / 3600) + " jam lalu";
-    return Math.floor(diff / 86400) + " hari lalu";
+    if (diff < 60) return "just now";
+    if (diff < 3600) return Math.floor(diff / 60) + "m ago";
+    if (diff < 86400) return Math.floor(diff / 3600) + "h ago";
+    return Math.floor(diff / 86400) + "d ago";
   }
 
   /* ---------- Render ---------- */
@@ -116,12 +116,12 @@
       var check = document.createElement("input");
       check.type = "checkbox";
       check.checked = !!task.done;
-      check.setAttribute("aria-label", "Tandai tugas selesai");
+      check.setAttribute("aria-label", "Mark task as completed");
       check.addEventListener("change", function () {
         task.done = check.checked;
         saveTasks();
         logActivity(
-          (task.done ? "Menyelesaikan" : "Membuka lagi") + ' tugas "' + task.text + '"'
+          (task.done ? "Completed" : "Reopened") + ' task "' + task.text + '"'
         );
         renderStats();
         renderTasks();
@@ -134,13 +134,13 @@
       var del = document.createElement("button");
       del.type = "button";
       del.className = "task-del";
-      del.textContent = "Hapus";
+      del.textContent = "Delete";
       del.addEventListener("click", function () {
         state.tasks = state.tasks.filter(function (t) {
           return t.id !== task.id;
         });
         saveTasks();
-        logActivity('Menghapus tugas "' + task.text + '"');
+        logActivity('Deleted task "' + task.text + '"');
         renderStats();
         renderTasks();
       });
@@ -160,7 +160,7 @@
     if (state.activity.length === 0) {
       var li = document.createElement("li");
       li.className = "activity-empty";
-      li.textContent = "Belum ada aktivitas.";
+      li.textContent = "No recent activity recorded.";
       list.appendChild(li);
       return;
     }
@@ -182,7 +182,7 @@
     if (el) el.textContent = String(value);
   }
 
-  /* ---------- Navigasi view ---------- */
+  /* ---------- View Navigation ---------- */
 
   function switchView(name) {
     if (!VIEW_META[name]) return;
@@ -206,7 +206,7 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  /* ---------- Aksi ---------- */
+  /* ---------- Actions ---------- */
 
   function addTask(text) {
     text = String(text).trim();
@@ -218,7 +218,7 @@
       at: Date.now(),
     });
     saveTasks();
-    logActivity('Menambah tugas "' + text + '"');
+    logActivity('Added task "' + text + '"');
     renderStats();
     renderTasks();
   }
@@ -227,14 +227,14 @@
     name = String(name).trim();
     var msg = document.querySelector("[data-profile-msg]");
     if (name.length < 2) {
-      T.setMsg(msg, "Nama minimal 2 karakter.", "error");
+      T.setMsg(msg, "Name must be at least 2 characters.", "error");
       return;
     }
 
     var users = T.getUsers();
     var user = T.findUser(users, session.email);
     if (!user) {
-      T.setMsg(msg, "Akun tidak ditemukan.", "error");
+      T.setMsg(msg, "Account not found.", "error");
       return;
     }
 
@@ -245,8 +245,8 @@
     T.saveSession(session, true);
 
     renderUser();
-    T.setMsg(msg, "Profil diperbarui.", "success");
-    logActivity("Memperbarui nama profil");
+    T.setMsg(msg, "Profile updated successfully.", "success");
+    logActivity("Updated profile name");
   }
 
   function changePassword(current, next, confirm) {
@@ -255,19 +255,19 @@
     var user = T.findUser(users, session.email);
 
     if (!user) {
-      T.setMsg(msg, "Akun tidak ditemukan.", "error");
+      T.setMsg(msg, "Account not found.", "error");
       return;
     }
     if (user.pass !== T.hash(current)) {
-      T.setMsg(msg, "Password saat ini salah.", "error");
+      T.setMsg(msg, "Current password is incorrect.", "error");
       return;
     }
     if (next.length < 8) {
-      T.setMsg(msg, "Password baru minimal 8 karakter.", "error");
+      T.setMsg(msg, "New password must be at least 8 characters.", "error");
       return;
     }
     if (next !== confirm) {
-      T.setMsg(msg, "Konfirmasi password tidak cocok.", "error");
+      T.setMsg(msg, "Password confirmation does not match.", "error");
       return;
     }
 
@@ -276,15 +276,15 @@
 
     var form = document.querySelector("[data-password-form]");
     if (form) form.reset();
-    T.setMsg(msg, "Password berhasil diperbarui.", "success");
-    logActivity("Mengubah password akun");
+    T.setMsg(msg, "Password updated successfully.", "success");
+    logActivity("Changed account password");
   }
 
   function deleteAccount() {
     var sure = window.confirm(
-      "Yakin ingin menghapus akun " +
+      "Are you sure you want to delete your account (" +
         session.email +
-        "? Semua data lab untuk akun ini akan hilang."
+        ")? All stored tasks and activity will be permanently lost."
     );
     if (!sure) return;
 
@@ -302,10 +302,10 @@
     window.location.href = "index.html";
   }
 
-  /* ---------- Binding ---------- */
+  /* ---------- Event Bindings ---------- */
 
   function bind() {
-    // Navigasi
+    // Navigation
     var navItems = document.querySelectorAll("[data-view]");
     Array.prototype.forEach.call(navItems, function (item) {
       item.addEventListener("click", function () {
@@ -313,7 +313,7 @@
       });
     });
 
-    // Tombol pintasan di kartu sambutan
+    // Shortcuts in hero banner
     var gotoButtons = document.querySelectorAll("[data-goto]");
     Array.prototype.forEach.call(gotoButtons, function (btn) {
       btn.addEventListener("click", function () {
@@ -330,7 +330,7 @@
       });
     }
 
-    // Tambah tugas
+    // Add task
     var taskForm = document.querySelector("[data-task-form]");
     if (taskForm) {
       taskForm.addEventListener("submit", function (e) {
@@ -342,7 +342,7 @@
       });
     }
 
-    // Filter tugas
+    // Task filters
     var chips = document.querySelectorAll(".chip[data-filter]");
     Array.prototype.forEach.call(chips, function (chip) {
       chip.addEventListener("click", function () {
@@ -354,7 +354,7 @@
       });
     });
 
-    // Bersihkan aktivitas
+    // Clear activity
     var clearActivity = document.querySelector("[data-clear-activity]");
     if (clearActivity) {
       clearActivity.addEventListener("click", function () {
@@ -364,7 +364,7 @@
       });
     }
 
-    // Simpan profil
+    // Profile update
     var profileForm = document.querySelector("[data-profile-form]");
     if (profileForm) {
       profileForm.addEventListener("submit", function (e) {
@@ -375,7 +375,7 @@
       });
     }
 
-    // Ubah password
+    // Password update
     var passwordForm = document.querySelector("[data-password-form]");
     if (passwordForm) {
       passwordForm.addEventListener("submit", function (e) {
@@ -390,12 +390,12 @@
       });
     }
 
-    // Hapus akun
+    // Delete account
     var deleteBtn = document.querySelector("[data-delete-account]");
     if (deleteBtn) deleteBtn.addEventListener("click", deleteAccount);
   }
 
-  /* ---------- Init ---------- */
+  /* ---------- Initialization ---------- */
 
   renderUser();
   renderStats();
@@ -404,6 +404,6 @@
   bind();
   switchView("overview");
 
-  // Segarkan waktu relatif di aktivitas tiap 30 detik.
+  // Refresh relative timestamps every 30 seconds
   window.setInterval(renderActivity, 30000);
 })();

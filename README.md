@@ -1,88 +1,91 @@
 # Personal Portfolio Website — Salman
 
-> Portofolio web personal responsif dengan dukungan tema gelap/terang, navigasi *full-screen snap*, dan animasi *infinite skills marquee*.
+> Modern, responsive personal portfolio website featuring smooth full-screen snap navigation, dynamic skills marquee, light/dark mode support, and an interactive authentication & dashboard lab.
 
 [![Live Demo](https://img.shields.io/badge/Demo-Live%20Website-7c5cff?style=for-the-badge&logo=googlechrome&logoColor=white)](https://salmanhafizh.github.io/)
 [![GitHub license](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
 ---
 
-## Studi Kasus: Masalah & Solusi
+## 📖 Case Study: Problem & Solution
 
-### 1. Latar Belakang & Masalah
-Sebagai mahasiswa Rekayasa Perangkat Lunak Aplikasi (RPLA) Telkom University yang sedang menargetkan studi lanjut (S1 Taiwan) dan karier profesional di bidang rekayasa perangkat lunak (Software Engineer di Jepang), kehadiran online (*personal branding*) yang kredibel sangat krusial. Portofolio sebelumnya belum merefleksikan identitas profesional terkini dan belum dioptimalkan untuk pengalaman pengguna lintas perangkat (mobile & desktop).
+### 1. Background & Problem
+As an Application Software Engineering (D3 RPLA) student at Telkom University targeting further studies (Bachelor's degree in Taiwan) and a professional career as a Software Engineer in Japan, presenting a strong, cohesive, and credible personal brand online is essential. The previous portfolio had mixed language conventions and lacked a modern interactive showcase across devices.
 
-### 2. Solusi yang Diterapkan
-- **Pengalaman Interaktif (UX)**: Mengimplementasikan sistem navigasi *full-screen scroll snap* (`scroll-snap-type: y mandatory`), memastikan setiap bagian utama (Hero, Tentang, Keahlian, Kontak) tampil penuh dan fokus pada satu layar.
-- **Dual Theme Support (Light / Dark Mode)**: Menyediakan tombol toggle tema dengan vektor SVG modern yang secara dinamis menyimpan preferensi pengguna via `localStorage` dan mendeteksi preferensi sistem (`prefers-color-scheme`).
-- **Showcase Keahlian Dinamis**: Membangun *infinite marquee slider* CSS murni dengan efek *mask-gradient fade* yang otomatis berhenti (*pause*) saat kursor diarahkan (*hover*).
-- **Aksesibilitas & Standar Web**: Menggunakan markup semantik HTML5, meta tag Open Graph untuk preview media sosial, serta format tautan langsung ke Email, WhatsApp, GitHub, LinkedIn, dan Instagram.
+### 2. Solutions Implemented
+- **Interactive Full-Screen UX**: Implemented a CSS scroll-snap mechanism (`scroll-snap-type: y mandatory`), ensuring each primary section (Hero, About, Skills, Projects, Contact) snaps cleanly into viewport focus.
+- **Dual Theme Support (Light / Dark Mode)**: Built a dynamic SVG theme switcher with persistence via `localStorage` and automatic fallback to system preferences (`prefers-color-scheme`).
+- **Dynamic Skills Showcase**: Created an infinite pure-CSS marquee slider with edge gradient masks and hover-pause capabilities.
+- **Interactive Authentication & Dashboard Lab**: Designed a full-page, client-side authentication system (login, registration, persistent session, personal task tracker, and account settings) using pure native HTML5, CSS3, and modern JavaScript.
+- **Strict English Consistency**: Standardized all page content, code documentation, comments, and project UI into clear, professional English.
 
-### 3. Hasil
-Situs web statis berkinerja tinggi, ringan, dan cepat dimuat tanpa ketergantungan library/framework eksternal (*zero-dependency*), yang siap digunakan sebagai referensi CV dan aplikasi beasiswa/karier.
+### 3. Key Results
+A lightweight, lightning-fast static web portfolio with zero third-party framework dependencies, fully ready to serve as a verifiable reference for admissions and industry software engineering opportunities.
 
 ---
 
-## Teknologi yang Digunakan
+## 🛠️ Tech Stack & Skills
 
-| Kategori | Teknologi |
+| Category | Technologies & Tools |
 | :--- | :--- |
-| **Markup & Semantics** | HTML5, Semantic Elements, Open Graph Tags |
-| **Styling & Design** | CSS3 (Custom Variables `:root`, Flexbox, Grid, Keyframe Animations, CSS Scroll-Snap) |
-| **Scripting** | JavaScript Modern (ES6+, DOM Manipulation, LocalStorage API) |
-| **Hosting & CI/CD** | GitHub Pages |
-| **Design Typography** | Google Fonts (Poppins), Minimalist Vector SVGs |
+| **Markup & Semantics** | HTML5, Semantic Elements, Open Graph Protocol, SVG Monogram |
+| **Styling & Design** | CSS3 (Custom Variables `:root`, Flexbox, CSS Grid, Keyframe Animations, Scroll-Snap) |
+| **Scripting & Logic** | Modern JavaScript (ES6+, DOM Manipulation, Web Storage API) |
+| **Hosting & CI/CD** | GitHub Pages, Git Version Control |
+| **Backend & Tools** | Laravel, Java, RESTful APIs, Git |
+| **Specialization** | BNSP Associate Data Scientist, AI Enthusiast |
 
 ---
 
-## Cara Menjalankan Proyek Secara Lokal
+## 🚀 Getting Started Locally
 
-Tidak memerlukan instalasi package manager atau build tool (Node.js/npm). Cukup jalankan langkah berikut:
+No package managers or external build tools (Node.js/npm) required. Simply follow these steps:
 
-### 1. Kloning Repositori
+### 1. Clone the Repository
 ```bash
 git clone https://github.com/Salmanhafizh/Salmanhafizh.github.io.git
 cd Salmanhafizh.github.io
 ```
 
-### 2. Buka di Browser
-- **Cara 1 (Langsung)**: Klik ganda file `index.html` untuk langsung membukanya di browser favoritmu.
-- **Cara 2 (Local Server dengan Python)**:
+### 2. Open in Browser
+- **Option 1 (Direct)**: Double-click `index.html` to open directly in any modern web browser.
+- **Option 2 (Local Server via Python)**:
   ```bash
   python -m http.server 8000
   ```
-  Kemudian akses di browser melalui: `http://localhost:8000`
-- **Cara 3 (VS Code Live Server)**: Klik kanan pada `index.html` lalu pilih **Open with Live Server**.
+  Then navigate to: `http://localhost:8000`
+- **Option 3 (VS Code Live Server)**: Right-click `index.html` and select **Open with Live Server**.
 
 ---
 
-## Struktur Direktori
+## 📁 Project Directory Structure
 
 ```text
 Salmanhafizh.github.io/
 ├── asset/
 │   └── css/
-│       └── style.css            # Desain styling, variabel tema, animasi marquee
-├── login-telkom/                # Lab: web app login + dashboard (auth demo localStorage)
-│   ├── index.html               # Form masuk & daftar
-│   ├── dashboard.html           # Dashboard fungsional (ringkasan, tugas, pengaturan)
-│   ├── app.js                   # Logika login, daftar, sesi, dan helper bersama
-│   ├── dashboard.js             # Logika dashboard (tugas, profil, ubah password)
-│   └── style.css                # Styling halaman auth & dashboard
-├── index.html                   # Halaman utama portofolio
-└── README.md                    # Dokumentasi repositori
+│       └── style.css            # Global styling, theme variables, marquee animation
+├── login-telkom/                # Lab: authentication & dashboard web app
+│   ├── index.html               # Sign in & registration forms (split layout)
+│   ├── dashboard.html           # Full-page dashboard (overview, tasks, settings)
+│   ├── app.js                   # Client-side auth logic, persistent session, helpers
+│   ├── dashboard.js             # Task management, activity log, settings logic
+│   └── style.css                # Lab-specific styling & responsive dashboard rules
+├── GITHUB_PROFILE_README.md     # Template for GitHub profile README (Salmanhafizh/Salmanhafizh)
+├── index.html                   # Portfolio landing page
+└── README.md                    # Project documentation & study case
 ```
 
 ---
 
-## Kontak & Profil
+## 📬 Contact & Socials
 
-- **Nama**: Salman
-- **Peran**: Full-Stack Software Engineer & AI Enthusiast
-- **Pendidikan**: D3 Rekayasa Perangkat Lunak Aplikasi (RPLA), Telkom University
-- **Sertifikasi**: BNSP Associate Data Scientist
+- **Name**: Salman
+- **Role**: Full-Stack Software Engineer & AI Enthusiast
+- **Education**: D3 Software Engineering (RPLA), Telkom University
+- **Certification**: BNSP Associate Data Scientist
+- **LinkedIn**: [Salman Hafizh](https://www.linkedin.com/in/salmanhafizh01)
+- **GitHub**: [@salmanhafizh](https://github.com/salmanhafizh)
 - **Email**: [hfzslmnhaq2@gmail.com](mailto:hfzslmnhaq2@gmail.com)
 - **WhatsApp**: [+62 895-6102-67474](https://wa.me/62895610267474)
-- **LinkedIn**: [Salman Hafizh](https://www.linkedin.com/in/salmanhafizh01)
 - **Instagram**: [@salmn.hfizh](https://instagram.com/salmn.hfizh)
-- **GitHub**: [@salmanhafizh](https://github.com/salmanhafizh)

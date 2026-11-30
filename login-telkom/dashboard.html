@@ -18,13 +18,16 @@
     <div class="dash">
       <!-- ===== Sidebar ===== -->
       <aside class="dash-sidebar">
-        <a class="dash-brand" href="../index.html" title="Kembali ke portofolio">
-          <img
-            src="https://telkom-digiup.id/assets/landing/logos/logo-color.svg"
-            alt="telkom-digiup"
-            width="150"
-          />
-        </a>
+        <div class="dash-sidebar__top">
+          <a class="dash-brand" href="../index.html" title="Kembali ke portofolio">
+            <img
+              src="https://telkom-digiup.id/assets/landing/logos/logo-color.svg"
+              alt="telkom-digiup"
+              width="140"
+            />
+          </a>
+          <span class="dash-sidebar__badge">Lab Demo</span>
+        </div>
 
         <nav class="dash-nav" aria-label="Navigasi dashboard">
           <button class="dash-nav-item is-active" type="button" data-view="overview">
@@ -49,7 +52,7 @@
       <!-- ===== Main ===== -->
       <div class="dash-main">
         <header class="dash-topbar">
-          <div>
+          <div class="dash-topbar__left">
             <h1 class="dash-title" data-view-title>Ringkasan</h1>
             <p class="dash-crumb" data-view-sub>Ringkasan aktivitas akunmu.</p>
           </div>
@@ -66,13 +69,16 @@
         <main class="dash-content">
           <!-- ============ Ringkasan ============ -->
           <section class="view is-active" data-view-panel="overview">
-            <div class="hello-card">
-              <h2>Halo, <span data-user-first>—</span> 👋</h2>
-              <p>
-                Ini dashboard demo untuk lab halaman login. Semua data disimpan
-                lokal di browser kamu, jadi aman untuk dicoba-coba.
-              </p>
-              <div class="hello-actions">
+            <div class="hero-banner">
+              <div class="hero-banner__text">
+                <span class="hero-banner__eyebrow">Dashboard</span>
+                <h2>Halo, <span data-user-first>—</span> 👋</h2>
+                <p>
+                  Ini dashboard demo untuk lab halaman login. Semua data disimpan
+                  lokal di browser kamu, jadi aman untuk dicoba-coba.
+                </p>
+              </div>
+              <div class="hero-banner__actions">
                 <button class="btn-dash primary" type="button" data-goto="tasks">
                   Kelola tugas
                 </button>
@@ -84,46 +90,69 @@
 
             <div class="stats">
               <article class="stat">
+                <div class="stat__icon stat__icon--total">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+                </div>
                 <span class="stat-label">Total tugas</span>
                 <strong data-stat-total>0</strong>
               </article>
               <article class="stat">
+                <div class="stat__icon stat__icon--done">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                </div>
                 <span class="stat-label">Selesai</span>
                 <strong data-stat-done>0</strong>
               </article>
               <article class="stat">
+                <div class="stat__icon stat__icon--open">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                </div>
                 <span class="stat-label">Belum selesai</span>
                 <strong data-stat-open>0</strong>
               </article>
               <article class="stat">
+                <div class="stat__icon stat__icon--progress">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+                </div>
                 <span class="stat-label">Progres</span>
                 <strong data-stat-progress>0%</strong>
               </article>
             </div>
 
-            <div class="panel">
-              <div class="panel-head">
-                <h3>Progres tugas</h3>
+            <div class="grid-2">
+              <div class="panel">
+                <div class="panel-head">
+                  <h3>Progres tugas</h3>
+                  <span class="panel-hint">Status</span>
+                </div>
+                <div class="progress">
+                  <span class="progress-bar" data-progress-bar style="width: 0%"></span>
+                </div>
+                <p class="panel-note">
+                  Selesaikan tugas untuk meningkatkan progresmu.
+                </p>
               </div>
-              <div class="progress">
-                <span class="progress-bar" data-progress-bar style="width: 0%"></span>
-              </div>
-            </div>
 
-            <div class="panel">
-              <div class="panel-head">
-                <h3>Aktivitas terbaru</h3>
-                <button class="link-btn" type="button" data-clear-activity>
-                  Bersihkan
-                </button>
+              <div class="panel">
+                <div class="panel-head">
+                  <h3>Aktivitas terbaru</h3>
+                  <button class="link-btn" type="button" data-clear-activity>
+                    Bersihkan
+                  </button>
+                </div>
+                <ul class="activity" data-activity></ul>
               </div>
-              <ul class="activity" data-activity></ul>
             </div>
           </section>
 
           <!-- ============ Tugas ============ -->
           <section class="view" data-view-panel="tasks">
             <div class="panel">
+              <div class="panel-head">
+                <h3>Daftar tugas</h3>
+                <span class="panel-hint">Kelola tugas pribadimu</span>
+              </div>
+
               <form class="task-add" data-task-form>
                 <label class="sr-only" for="task-input">Tugas baru</label>
                 <input
@@ -157,55 +186,57 @@
 
           <!-- ============ Pengaturan ============ -->
           <section class="view" data-view-panel="settings">
-            <div class="panel">
-              <h3>Profil</h3>
-              <form class="form-grid" data-profile-form style="margin-top: 14px">
-                <div class="field">
-                  <label for="set-name">Nama tampilan</label>
-                  <input id="set-name" type="text" data-profile-name autocomplete="name" />
-                </div>
-                <div class="field">
-                  <label for="set-email">Email (tidak bisa diubah)</label>
-                  <input id="set-email" type="email" data-profile-email disabled />
-                </div>
-                <p class="form-msg" data-profile-msg role="alert" aria-live="polite"></p>
-                <button class="btn-dash solid" type="submit" style="align-self: flex-start">
-                  Simpan profil
-                </button>
-              </form>
-            </div>
+            <div class="settings-grid">
+              <div class="panel">
+                <h3>Profil</h3>
+                <form class="form-grid" data-profile-form style="margin-top: 14px">
+                  <div class="field">
+                    <label for="set-name">Nama tampilan</label>
+                    <input id="set-name" type="text" data-profile-name autocomplete="name" />
+                  </div>
+                  <div class="field">
+                    <label for="set-email">Email (tidak bisa diubah)</label>
+                    <input id="set-email" type="email" data-profile-email disabled />
+                  </div>
+                  <p class="form-msg" data-profile-msg role="alert" aria-live="polite"></p>
+                  <button class="btn-dash solid" type="submit" style="align-self: flex-start">
+                    Simpan profil
+                  </button>
+                </form>
+              </div>
 
-            <div class="panel">
-              <h3>Ubah password</h3>
-              <form class="form-grid" data-password-form style="margin-top: 14px">
-                <div class="field">
-                  <label for="cur-pass">Password saat ini</label>
-                  <input id="cur-pass" type="password" data-cur-pass autocomplete="current-password" />
-                </div>
-                <div class="field">
-                  <label for="new-pass">Password baru (min. 8 karakter)</label>
-                  <input id="new-pass" type="password" data-new-pass autocomplete="new-password" />
-                </div>
-                <div class="field">
-                  <label for="confirm-pass">Konfirmasi password baru</label>
-                  <input id="confirm-pass" type="password" data-confirm-pass autocomplete="new-password" />
-                </div>
-                <p class="form-msg" data-password-msg role="alert" aria-live="polite"></p>
-                <button class="btn-dash solid" type="submit" style="align-self: flex-start">
-                  Perbarui password
-                </button>
-              </form>
-            </div>
+              <div class="panel">
+                <h3>Ubah password</h3>
+                <form class="form-grid" data-password-form style="margin-top: 14px">
+                  <div class="field">
+                    <label for="cur-pass">Password saat ini</label>
+                    <input id="cur-pass" type="password" data-cur-pass autocomplete="current-password" />
+                  </div>
+                  <div class="field">
+                    <label for="new-pass">Password baru (min. 8 karakter)</label>
+                    <input id="new-pass" type="password" data-new-pass autocomplete="new-password" />
+                  </div>
+                  <div class="field">
+                    <label for="confirm-pass">Konfirmasi password baru</label>
+                    <input id="confirm-pass" type="password" data-confirm-pass autocomplete="new-password" />
+                  </div>
+                  <p class="form-msg" data-password-msg role="alert" aria-live="polite"></p>
+                  <button class="btn-dash solid" type="submit" style="align-self: flex-start">
+                    Perbarui password
+                  </button>
+                </form>
+              </div>
 
-            <div class="panel danger-zone">
-              <h3>Zona berbahaya</h3>
-              <p>
-                Menghapus akun akan membuang data akun, tugas, dan aktivitas dari
-                browser ini. Tindakan ini tidak bisa dibatalkan.
-              </p>
-              <button class="btn-dash danger" type="button" data-delete-account>
-                Hapus akun saya
-              </button>
+              <div class="panel danger-zone">
+                <h3>Zona berbahaya</h3>
+                <p>
+                  Menghapus akun akan membuang data akun, tugas, dan aktivitas dari
+                  browser ini. Tindakan ini tidak bisa dibatalkan.
+                </p>
+                <button class="btn-dash danger" type="button" data-delete-account>
+                  Hapus akun saya
+                </button>
+              </div>
             </div>
           </section>
         </main>

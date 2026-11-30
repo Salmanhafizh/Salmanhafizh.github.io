@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Masuk — Telkom DigiUp (Lab Demo)</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="login">
+    <main class="auth">
+      <section class="auth-card">
+        <div class="auth-card__body">
+          <div class="auth-brand">
+            <img
+              src="https://telkom-digiup.id/assets/landing/logos/logo-color.svg"
+              alt="telkom-digiup"
+              width="176"
+            />
+          </div>
+
+          <h1 class="auth-title" data-title>Masuk ke akunmu</h1>
+          <p class="auth-sub" data-subtitle>
+            Gunakan email dan password untuk melanjutkan.
+          </p>
+
+          <!-- ===== Form Masuk ===== -->
+          <form id="login-form" class="auth-form" novalidate>
+            <div class="field">
+              <label for="login-email">E-Mail</label>
+              <input
+                id="login-email"
+                name="email"
+                type="email"
+                placeholder="nama@email.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="login-password">Password</label>
+              <div class="pass-wrap">
+                <input
+                  id="login-password"
+                  name="password"
+                  type="password"
+                  placeholder="••••••••"
+                  autocomplete="current-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="pass-toggle"
+                  data-toggle="login-password"
+                  aria-label="Tampilkan password"
+                >
+                  Lihat
+                </button>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <label class="check">
+                <input type="checkbox" id="remember" />
+                Ingat saya
+              </label>
+              <a href="#" id="forgot">Lupa password?</a>
+            </div>
+
+            <p class="form-msg" id="login-msg" role="alert" aria-live="polite"></p>
+
+            <button class="btn btn-primary" type="submit">Masuk</button>
+          </form>
+
+          <!-- ===== Form Daftar ===== -->
+          <form id="register-form" class="auth-form" novalidate hidden>
+            <div class="field">
+              <label for="reg-name">Nama Lengkap</label>
+              <input
+                id="reg-name"
+                name="name"
+                type="text"
+                placeholder="Nama kamu"
+                autocomplete="name"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="reg-email">E-Mail</label>
+              <input
+                id="reg-email"
+                name="email"
+                type="email"
+                placeholder="nama@email.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="reg-password">Password</label>
+              <div class="pass-wrap">
+                <input
+                  id="reg-password"
+                  name="password"
+                  type="password"
+                  placeholder="Minimal 8 karakter"
+                  autocomplete="new-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="pass-toggle"
+                  data-toggle="reg-password"
+                  aria-label="Tampilkan password"
+                >
+                  Lihat
+                </button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="reg-confirm">Konfirmasi Password</label>
+              <div class="pass-wrap">
+                <input
+                  id="reg-confirm"
+                  name="confirm"
+                  type="password"
+                  placeholder="Ulangi password"
+                  autocomplete="new-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="pass-toggle"
+                  data-toggle="reg-confirm"
+                  aria-label="Tampilkan password"
+                >
+                  Lihat
+                </button>
+              </div>
+            </div>
+
+            <p
+              class="form-msg"
+              id="register-msg"
+              role="alert"
+              aria-live="polite"
+            ></p>
+
+            <button class="btn btn-primary" type="submit">Daftar</button>
+          </form>
+
+          <p class="auth-alt">
+            <span data-switch-text>Belum punya akun?</span>
+            <a href="#" data-switch>Daftar</a>
+          </p>
+
+          <p class="demo-hint">
+            Akun demo: <strong>demo@telkom-digiup.id</strong> /
+            <strong>demo1234</strong>
+          </p>
+
+          <div class="vendor">
+            <img
+              src="https://telkom-digiup.id/assets/images/vendor.svg"
+              alt="vendor"
+            />
+          </div>
+
+          <p class="auth-alt auth-alt--sm">
+            <a href="../index.html">&larr; Kembali ke portofolio</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -63,10 +63,12 @@ Salmanhafizh.github.io/
 ├── asset/
 │   └── css/
 │       └── style.css            # Desain styling, variabel tema, animasi marquee
-├── lab/
-│   └── login-telkom/            # Arsip eksplorasi antarmuka login terdahulu
-│       ├── index.html
-│       └── style.css
+├── login-telkom/                # Lab: web app login + dashboard (auth demo localStorage)
+│   ├── index.html               # Form masuk & daftar
+│   ├── dashboard.html           # Dashboard fungsional (ringkasan, tugas, pengaturan)
+│   ├── app.js                   # Logika login, daftar, sesi, dan helper bersama
+│   ├── dashboard.js             # Logika dashboard (tugas, profil, ubah password)
+│   └── style.css                # Styling halaman auth & dashboard
 ├── index.html                   # Halaman utama portofolio
 └── README.md                    # Dokumentasi repositori
 ```

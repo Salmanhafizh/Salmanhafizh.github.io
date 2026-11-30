@@ -1,4 +1,4 @@
-# 🌐 Personal Portfolio Website — Salman
+# Personal Portfolio Website — Salman
 
 > Portofolio web personal responsif dengan dukungan tema gelap/terang, navigasi *full-screen snap*, dan animasi *infinite skills marquee*.
 
@@ -7,7 +7,7 @@
 
 ---
 
-## 📌 Studi Kasus: Masalah & Solusi
+## Studi Kasus: Masalah & Solusi
 
 ### 1. Latar Belakang & Masalah
 Sebagai mahasiswa Rekayasa Perangkat Lunak Aplikasi (RPLA) Telkom University yang sedang menargetkan studi lanjut (S1 Taiwan) dan karier profesional di bidang rekayasa perangkat lunak (Software Engineer di Jepang), kehadiran online (*personal branding*) yang kredibel sangat krusial. Portofolio sebelumnya belum merefleksikan identitas profesional terkini dan belum dioptimalkan untuk pengalaman pengguna lintas perangkat (mobile & desktop).
@@ -23,7 +23,7 @@ Situs web statis berkinerja tinggi, ringan, dan cepat dimuat tanpa ketergantunga
 
 ---
 
-## 🛠️ Teknologi yang Digunakan
+## Teknologi yang Digunakan
 
 | Kategori | Teknologi |
 | :--- | :--- |
@@ -35,7 +35,7 @@ Situs web statis berkinerja tinggi, ringan, dan cepat dimuat tanpa ketergantunga
 
 ---
 
-## 🚀 Cara Menjalankan Proyek Secara Lokal
+## Cara Menjalankan Proyek Secara Lokal
 
 Tidak memerlukan instalasi package manager atau build tool (Node.js/npm). Cukup jalankan langkah berikut:
 
@@ -56,7 +56,7 @@ cd Salmanhafizh.github.io
 
 ---
 
-## 📂 Struktur Direktori
+## Struktur Direktori
 
 ```text
 Salmanhafizh.github.io/
@@ -73,7 +73,7 @@ Salmanhafizh.github.io/
 
 ---
 
-## 📬 Kontak & Profil
+## Kontak & Profil
 
 - **Nama**: Salman
 - **Peran**: Full-Stack Software Engineer & AI Enthusiast

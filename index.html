@@ -1,41 +1,220 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Telkom digiup</title>
+
+    <title>Salman — Full-Stack Software Engineer & AI Enthusiast</title>
+    <meta
+      name="description"
+      content="Portofolio Salman, Full-Stack Software Engineer & AI Enthusiast. BNSP Associate Data Scientist, D3 RPLA Telkom University. Lihat profil, keahlian, dan cara menghubungi."
+    />
+    <meta name="theme-color" content="#0d0d12" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Salman — Full-Stack Software Engineer & AI Enthusiast"
+    />
+    <meta
+      property="og:description"
+      content="Portofolio Salman — Full-Stack Software Engineer & AI Enthusiast, D3 RPLA Telkom University."
+    />
+    <meta property="og:url" content="https://salmanhafizh.github.io/" />
+
+    <!-- Favicon (emoji, ganti sesuai selera) -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👋</text></svg>"
+    />
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
     <link rel="stylesheet" href="asset/css/style.css" />
   </head>
   <body>
-    <div class="container">
-      <div class="wrap">
-        <img
-          src="https://telkom-digiup.id/assets/landing/logos/logo-color.svg"
-          alt="telkom-digiup"
-          width="185px"
-        />
-        <div class="login">
-          <div class="card-block">
-            <p>Masuk</p>
-            <form action="get" class="login-form">
-              <input type="text" placeholder="E-Mail" /><br />
-              <input type="password" placeholder="Password" /><br />
-              <button class="form-btn">Kirim</button>
-            </form>
-            <div class="additional">
-              <a href="#">Daftar</a>
-              <a href="#">Forgot password?</a>
-            </div>
-            <div class="vendor">
-              <img
-                src="https://telkom-digiup.id/assets/images/vendor.svg"
-                alt="vendor"
-                width="300px"
-              />
-            </div>
-          </div>
+    <!-- Header / Nav -->
+    <header class="nav">
+      <div class="container nav-inner">
+        <a href="#top" class="brand">
+          <span class="brand-monogram">S</span>
+          <span class="brand-text">Salman<span class="brand-accent">.</span></span>
+        </a>
+        <div class="nav-actions">
+          <nav class="nav-links">
+            <a href="#about">Tentang</a>
+            <a href="#skills">Keahlian</a>
+            <a href="#contact">Kontak</a>
+          </nav>
+          <button id="theme-toggle" class="theme-toggle" aria-label="Ganti mode gelap/terang">
+            <svg class="theme-icon sun-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="1" y2="3"></line>
+              <line x1="12" y1="21" x2="1" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="theme-icon moon-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
         </div>
       </div>
-    </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="full-section hero-section container">
+        <p class="eyebrow">Halo, saya</p>
+        <h1 class="hero-title">Salman</h1>
+        <p class="hero-role">Full-Stack Software Engineer &amp; AI Enthusiast</p>
+        <p class="hero-desc">
+          BNSP Associate Data Scientist &middot; D3 RPLA Telkom University &middot; Aiming for S1 in Taiwan or Engineer role in Japan.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Hubungi Saya</a>
+          <a
+            href="https://github.com/salmanhafizh"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-ghost"
+            >GitHub</a
+          >
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about" class="full-section container">
+        <h2 class="section-title">Tentang</h2>
+        <p class="section-text">
+          Full-Stack Software Engineer &amp; AI Enthusiast | BNSP Associate Data Scientist | D3 RPLA Telkom University | Aiming for S1 in Taiwan or Engineer role in Japan.
+        </p>
+        <p class="section-text muted">
+          Berdomisili di Bandung, Indonesia.
+        </p>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills" class="full-section container">
+        <h2 class="section-title">Keahlian</h2>
+        <p class="section-text">
+          Teknologi dan tools yang sering saya gunakan:
+        </p>
+        <div class="skills-marquee">
+          <ul class="skills-track">
+            <!-- Group 1 -->
+            <li class="skill"><span class="skill-dot"></span>HTML</li>
+            <li class="skill"><span class="skill-dot"></span>CSS</li>
+            <li class="skill"><span class="skill-dot"></span>JavaScript</li>
+            <li class="skill"><span class="skill-dot"></span>Git</li>
+            <li class="skill"><span class="skill-dot"></span>Laravel</li>
+            <li class="skill"><span class="skill-dot"></span>Java</li>
+            <!-- Duplicate for seamless infinite loop -->
+            <li class="skill" aria-hidden="true"><span class="skill-dot"></span>HTML</li>
+            <li class="skill" aria-hidden="true"><span class="skill-dot"></span>CSS</li>
+            <li class="skill" aria-hidden="true"><span class="skill-dot"></span>JavaScript</li>
+            <li class="skill" aria-hidden="true"><span class="skill-dot"></span>Git</li>
+            <li class="skill" aria-hidden="true"><span class="skill-dot"></span>Laravel</li>
+            <li class="skill" aria-hidden="true"><span class="skill-dot"></span>Java</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="full-section container">
+        <h2 class="section-title">Kontak</h2>
+        <p class="section-text">
+          Terbuka untuk kolaborasi atau sekadar menyapa.
+        </p>
+        <ul class="contact-list">
+          <li>
+            <a href="mailto:hfzslmnhaq2@gmail.com" class="contact-link">
+              <span class="contact-label">Email</span>
+              <span class="contact-value">hfzslmnhaq2@gmail.com</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://wa.me/62895610267474"
+              target="_blank"
+              rel="noopener"
+              class="contact-link"
+            >
+              <span class="contact-label">WhatsApp</span>
+              <span class="contact-value">+62 895-6102-67474</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://github.com/salmanhafizh"
+              target="_blank"
+              rel="noopener"
+              class="contact-link"
+            >
+              <span class="contact-label">GitHub</span>
+              <span class="contact-value">@salmanhafizh</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://instagram.com/salmn.hfizh"
+              target="_blank"
+              rel="noopener"
+              class="contact-link"
+            >
+              <span class="contact-label">Instagram</span>
+              <span class="contact-value">@salmn.hfizh</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer container">
+      <p>&copy; <span id="year"></span> Salman</p>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Theme toggle logic with localStorage & system preference
+      const toggleBtn = document.getElementById("theme-toggle");
+      const htmlEl = document.documentElement;
+
+      function setTheme(theme) {
+        if (theme === "light") {
+          htmlEl.setAttribute("data-theme", "light");
+        } else {
+          htmlEl.removeAttribute("data-theme");
+        }
+        localStorage.setItem("theme", theme);
+      }
+
+      // Check saved theme or system preference
+      const savedTheme = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+      if (savedTheme === "light" || (!savedTheme && !prefersDark)) {
+        setTheme("light");
+      } else {
+        setTheme("dark");
+      }
+
+      toggleBtn.addEventListener("click", () => {
+        const currentTheme = htmlEl.getAttribute("data-theme") === "light" ? "light" : "dark";
+        setTheme(currentTheme === "light" ? "dark" : "light");
+      });
+    </script>
   </body>
 </html>
